@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Unrestricted Grammar (Tipe-0) – Belajar Interaktif</title>
+  <style>
+    :root {
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      --bg: #f6f7fd;
+      --card: #fff;
+      --text: #1d2040;
+      --muted: #5d6385;
+      --line: #e2e5f5;
+      --p1: #6d4aff;
+      --p2: #00b8d9;
+      --p3: #ff6b9d;
+      --ok: #12a36b;
+      --bad: #e5484d;
+      --hl: #fff0a8;
+      --code: #eef0ff;
+      --sh: 0 8px 28px rgba(60, 50, 150, .10);
+      color-scheme: light
+    }
+
+    @media(prefers-color-scheme:dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #10122a;
+        --card: #1a1d3d;
+        --text: #eceeff;
+        --muted: #a3a9d6;
+        --line: #2c3068;
+        --hl: #5a4b00;
+        --code: #242853;
+        --sh: 0 8px 28px rgba(0, 0, 0, .4);
+        color-scheme: dark
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #10122a;
+      --card: #1a1d3d;
+      --text: #eceeff;
+      --muted: #a3a9d6;
+      --line: #2c3068;
+      --hl: #5a4b00;
+      --code: #242853;
+      --sh: 0 8px 28px rgba(0, 0, 0, .4);
+      color-scheme: dark
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 70px);
+      height: auto
+    }
+
+    *,
+    *:before,
+    *:after {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.7 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      height: env(safe-area-inset-top, 0px);
+      background: var(--card);
+      z-index: 10
+    }
+
+    nav {
+      position: sticky;
+      top: env(safe-area-inset-top, 0px);
+      z-index: 9;
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      gap: 4px;
+      padding: 8px 12px;
+      overflow-x: auto;
+      align-items: center
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 6px 12px;
+      border-radius: 99px;
+      white-space: nowrap
+    }
+
+    nav a:hover,
+    nav a.on {
+      background: linear-gradient(90deg, var(--p1), var(--p2));
+      color: #fff
+    }
+
+    #bar {
+      position: sticky;
+      top: calc(env(safe-area-inset-top, 0px) + 49px);
+      height: 3px;
+      background: linear-gradient(90deg, var(--p1), var(--p3));
+      width: 0;
+      z-index: 9
+    }
+
+    header {
+      background: linear-gradient(135deg, #6d4aff, #00b8d9 60%, #ff6b9d);
+      color: #fff;
+      padding: 64px 20px 72px;
+      text-align: center
+    }
+
+    header h1 {
+      font-size: clamp(30px, 6vw, 52px);
+      line-height: 1.15;
+      margin: 8px 0
+    }
+
+    .me {
+      display: inline-block;
+      background: rgba(255, 255, 255, .95);
+      color: #2a1d7a;
+      padding: 8px 20px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 15px;
+      line-height: 1.35;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, .18)
+    }
+
+    .me small {
+      display: block;
+      font-weight: 700;
+      color: #6d4aff;
+      letter-spacing: 1px;
+      font-size: 13px
+    }
+
+    header p {
+      max-width: 620px;
+      margin: 0 auto;
+      opacity: .95;
+      font-size: 18px
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, .22);
+      padding: 4px 14px;
+      border-radius: 99px;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: .5px
+    }
+
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 16px 60px
+    }
+
+    section {
+      margin-top: 56px
+    }
+
+    h2 {
+      font-size: clamp(24px, 4vw, 32px);
+      margin: 0 0 6px
+    }
+
+    h2 span {
+      background: linear-gradient(90deg, var(--p1), var(--p3));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent
+    }
+
+    .lead {
+      color: var(--muted);
+      margin: 0 0 20px
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--sh);
+      margin-bottom: 18px
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px
+    }
+
+    code,
+    .m {
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      background: var(--code);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: .92em
+    }
+
+    .formula {
+      text-align: center;
+      font-size: 20px;
+      padding: 14px;
+      background: var(--code);
+      border-radius: 14px;
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      overflow-x: auto
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: .6s ease
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: none
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none
+      }
+
+      html {
+        scroll-behavior: auto
+      }
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px
+    }
+
+    .tab,
+    .btn {
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 12px;
+      background: var(--code);
+      color: var(--text)
+    }
+
+    .tab.on,
+    .btn.pri {
+      background: linear-gradient(90deg, var(--p1), var(--p2));
+      color: #fff
+    }
+
+    .btn:disabled {
+      opacity: .4;
+      cursor: default
+    }
+
+    .pane {
+      display: none
+    }
+
+    .pane.on {
+      display: block;
+      animation: f .4s
+    }
+
+    @keyframes f {
+      from {
+        opacity: 0;
+        transform: translateY(8px)
+      }
+
+      to {
+        opacity: 1
+      }
+    }
+
+    .tbl {
+      overflow-x: auto
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 640px;
+      font-size: 14.5px
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid var(--line);
+      padding: 10px;
+      text-align: left;
+      vertical-align: top
+    }
+
+    th {
+      background: var(--code)
+    }
+
+    tr.t0 td {
+      background: color-mix(in srgb, var(--p1) 12%, transparent);
+      font-weight: 600
+    }
+
+    .nest {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      margin: 10px 0
+    }
+
+    .ring {
+      border-radius: 18px;
+      padding: 10px 14px;
+      text-align: center;
+      font-weight: 700;
+      color: #fff;
+      width: 100%
+    }
+
+    details {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      background: var(--card)
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700
+    }
+
+    details[open] summary {
+      color: var(--p1);
+      margin-bottom: 6px
+    }
+
+    .deriv {
+      font: 20px/1.4 ui-monospace, Menlo, Consolas, monospace;
+      padding: 16px;
+      background: var(--code);
+      border-radius: 14px;
+      min-height: 60px;
+      overflow-x: auto
+    }
+
+    .deriv div {
+      opacity: .55
+    }
+
+    .deriv div:last-child {
+      opacity: 1;
+      font-weight: 700
+    }
+
+    mark {
+      background: var(--hl);
+      color: inherit;
+      border-radius: 4px;
+      padding: 0 2px
+    }
+
+    .note {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 10px;
+      min-height: 44px
+    }
+
+    .tape {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      padding: 8px 2px
+    }
+
+    .cell {
+      flex: 0 0 40px;
+      height: 46px;
+      border: 2px solid var(--line);
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font: 700 18px ui-monospace, monospace;
+      background: var(--card)
+    }
+
+    .cell.h {
+      border-color: var(--p3);
+      background: var(--hl);
+      transform: translateY(-4px)
+    }
+
+    input[type=text] {
+      font: inherit;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 2px solid var(--line);
+      background: var(--card);
+      color: var(--text);
+      width: 150px
+    }
+
+    .status {
+      font-weight: 800;
+      margin-left: 8px
+    }
+
+    .opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin: 8px 0;
+      padding: 11px 14px;
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      background: var(--card);
+      color: var(--text);
+      font: inherit;
+      cursor: pointer
+    }
+
+    .opt:hover:not(:disabled) {
+      border-color: var(--p1)
+    }
+
+    .opt.ok {
+      border-color: var(--ok);
+      background: color-mix(in srgb, var(--ok) 15%, transparent)
+    }
+
+    .opt.bad {
+      border-color: var(--bad);
+      background: color-mix(in srgb, var(--bad) 15%, transparent)
+    }
+
+    .sum li {
+      margin: 6px 0
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 24px;
+      font-size: 14px
+    }
+  </style>
+</head>
+
+<body>
+  <nav id="nav">
+    <a href="#intro">Pendahuluan</a><a href="#apa">Apa itu?</a><a href="#chomsky">Perbandingan</a><a
+      href="#aturan">Aturan Produksi</a><a href="#mesin">Mesin Automata</a><a href="#ringkasan">Ringkasan</a><a
+      href="#kuis">Kuis</a>
+  </nav>
+  <div id="bar"></div>
+  <header>
+    <div class="me">ANDI SITI NUR FADHILA MALIK<small>NIM D121251109</small></div><br>
+    <span class="badge">TEORI BAHASA FORMAL · HIERARKI CHOMSKY</span>
+    <h1>Unrestricted Grammar</h1>
+    <p>Tata bahasa paling bebas dan paling kuat: Tipe-0, tempat batas antara “bisa dikomputasi” dan “tidak bisa”
+      ditarik.</p>
+  </header>
+  <main>
+
+    <section id="intro" class="reveal">
+      <h2><span>Pendahuluan</span></h2>
+      <p class="lead">Empat pertanyaan yang akan kita jawab di halaman ini:</p>
+      <div class="grid">
+        <div class="card"><b>1 · Apa itu?</b><br>Definisi dan ciri Unrestricted Grammar.</div>
+        <div class="card"><b>2 · Bedanya?</b><br>Perbandingan dengan 3 tata bahasa Chomsky lainnya.</div>
+        <div class="card"><b>3 · Aturan produksi?</b><br>Cara kerja penurunan (derivasi) langkah demi langkah.</div>
+        <div class="card"><b>4 · Mesin pengenal?</b><br>Turing Machine dan cara kerjanya.</div>
+      </div>
+    </section>
+
+    <section id="apa" class="reveal">
+      <h2>1 · <span>Apa itu Unrestricted Grammar?</span></h2>
+      <p class="lead">Disebut juga <b>Tipe-0</b> atau <b>Phrase-Structure Grammar</b>. Tidak ada batasan pada bentuk
+        aturan produksinya.</p>
+      <div class="card">
+        <div class="formula">G = (V, Σ, P, S)</div>
+        <div class="grid" style="margin-top:14px">
+          <div><b>V</b> variabel (non-terminal), mis. <code>S, A, B</code></div>
+          <div><b>Σ</b> simbol terminal, mis. <code>a, b, c</code></div>
+          <div><b>P</b> himpunan aturan produksi</div>
+          <div><b>S</b> simbol awal, <code>S ∈ V</code></div>
+        </div>
+        <p>Bentuk aturan produksi:</p>
+        <div class="formula">α → β</div>
+        <ul>
+          <li><b>α</b> adalah string dari (V ∪ Σ)* yang <b>mengandung minimal satu variabel</b>.</li>
+          <li><b>β</b> adalah string apa saja dari (V ∪ Σ)*, <b>boleh kosong (ε)</b>, boleh lebih pendek dari α.</li>
+        </ul>
+        <p>Bahasa yang dihasilkan disebut <b>Recursively Enumerable Language (RE)</b>.</p>
+      </div>
+      <details>
+        <summary>Mengapa disebut “unrestricted”?</summary>Karena sisi kiri boleh berupa banyak simbol (bukan hanya satu
+        variabel), sisi kanan boleh mengecil sampai kosong, dan tidak ada syarat konteks maupun panjang. Aturan semacam
+        <code>aAb → ε</code> atau <code>CB → BC</code> sah.
+      </details>
+      <details>
+        <summary>Seberapa kuat?</summary>Setiap bahasa yang dapat dikenali oleh algoritma apa pun (dalam arti Turing)
+        dapat dihasilkan oleh grammar Tipe-0. Ini sejalan dengan tesis Church–Turing.
+      </details>
+    </section>
+
+    <section id="chomsky" class="reveal">
+      <h2>2 · <span>Beda dengan 3 grammar lain</span></h2>
+      <p class="lead">Hierarki Chomsky: makin ke dalam makin terbatas, makin ke luar makin kuat.</p>
+      <div class="card">
+        <div class="nest">
+          <div class="ring" style="background:#6d4aff">Tipe-0 · Unrestricted (RE)
+            <div class="ring" style="background:#0a8fb0;margin-top:8px">Tipe-1 · Context-Sensitive
+              <div class="ring" style="background:#12a36b;margin-top:8px">Tipe-2 · Context-Free
+                <div class="ring" style="background:#e0527f;margin-top:8px">Tipe-3 · Regular</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p style="text-align:center;margin:0;color:var(--muted)">Regular ⊂ Context-Free ⊂ Context-Sensitive ⊂
+          Recursively Enumerable</p>
+      </div>
+      <div class="card tbl">
+        <table>
+          <tr>
+            <th>Tipe</th>
+            <th>Grammar</th>
+            <th>Bentuk aturan</th>
+            <th>Batasan</th>
+            <th>Mesin pengenal</th>
+          </tr>
+          <tr class="t0">
+            <td>0</td>
+            <td>Unrestricted</td>
+            <td>α → β</td>
+            <td>α memuat ≥ 1 variabel</td>
+            <td>Turing Machine</td>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td>Context-Sensitive</td>
+            <td>αAβ → αγβ</td>
+            <td>|α| ≤ |β| (tidak menyusut), γ ≠ ε</td>
+            <td>Linear Bounded Automaton</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Context-Free</td>
+            <td>A → γ</td>
+            <td>Sisi kiri tepat 1 variabel</td>
+            <td>Pushdown Automaton</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Regular</td>
+            <td>A → aB atau A → a</td>
+            <td>Sisi kanan: 1 terminal (+ 1 variabel di ujung)</td>
+            <td>Finite Automaton</td>
+          </tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="tabs" role="tablist">
+          <button class="tab on" data-p="c0">Contoh Tipe-0</button><button class="tab"
+            data-p="c1">Tipe-1</button><button class="tab" data-p="c2">Tipe-2</button><button class="tab"
+            data-p="c3">Tipe-3</button>
+        </div>
+        <div class="pane on" id="c0"><b>Aturan:</b> <code>aAb → B</code>, <code>CB → ε</code><br>Sisi kiri berisi banyak
+          simbol dan sisi kanan boleh menyusut atau hilang. Bahasa contoh yang di luar jangkauan Tipe-1: yang
+          menyandikan “mesin M berhenti pada input w”.</div>
+        <div class="pane" id="c1"><b>Aturan:</b> <code>aAb → acb</code><br>A boleh diganti hanya bila diapit a dan b
+          (peka konteks), dan string tidak boleh menyusut. Bahasa contoh: <code>aⁿbⁿcⁿ</code>.</div>
+        <div class="pane" id="c2"><b>Aturan:</b> <code>S → aSb | ε</code><br>Sisi kiri satu variabel, diganti tanpa
+          melihat konteks. Bahasa contoh: <code>aⁿbⁿ</code>, kurung seimbang.</div>
+        <div class="pane" id="c3"><b>Aturan:</b> <code>S → aS | b</code><br>Paling sederhana, hanya “mengingat” state
+          terbatas. Bahasa contoh: <code>a*b</code>, string biner berakhiran 1.</div>
+      </div>
+    </section>
+
+    <section id="aturan" class="reveal">
+      <h2>3 · <span>Bagaimana aturan produksi bekerja?</span></h2>
+      <p class="lead">Mulai dari <code>S</code>, cari bagian string yang cocok dengan sisi kiri sebuah aturan, lalu
+        ganti dengan sisi kanan. Ulangi sampai tinggal terminal.</p>
+      <div class="card">
+        <b>Contoh: bahasa {aⁿbⁿcⁿ | n ≥ 1}</b>
+        <div class="grid" style="margin:10px 0">
+          <div class="m">1. S → aSBC</div>
+          <div class="m">2. S → aBC</div>
+          <div class="m">3. CB → BC</div>
+          <div class="m">4. aB → ab</div>
+          <div class="m">5. bB → bb</div>
+          <div class="m">6. bC → bc</div>
+          <div class="m">7. cC → cc</div>
+        </div>
+        <div class="deriv" id="deriv"></div>
+        <div class="note" id="dnote"></div>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" id="dprev">◀ Mundur</button><button class="btn pri" id="dnext">Langkah berikut
+            ▶</button><button class="btn" id="dreset">Ulang</button>
+        </div>
+      </div>
+      <details>
+        <summary>Cara membaca derivasi</summary>Simbol <b>⇒</b> berarti “menurunkan dalam satu langkah”. Bagian yang
+        disorot kuning adalah substring yang cocok dengan sisi kiri aturan. Aturan 3 (<code>CB → BC</code>) menukar
+        urutan variabel, sesuatu yang mustahil di grammar context-free.
+      </details>
+      <details>
+        <summary>Bagaimana bila aturan boleh menghapus (α → ε)?</summary>String bisa memendek lalu memanjang lagi di
+        tengah derivasi. Karena itu, tidak ada batas langkah yang dapat diprediksi, dan menentukan apakah suatu string
+        anggota bahasa menjadi <b>tidak dapat diputuskan (undecidable)</b> secara umum.
+      </details>
+    </section>
+
+    <section id="mesin" class="reveal">
+      <h2>4 · <span>Mesin yang mengenali bahasa Tipe-0</span></h2>
+      <p class="lead">Ya, ada: <b>Turing Machine (TM)</b>.</p>
+      <div class="grid">
+        <div class="card"><b>📼 Pita tak terbatas</b><br>Memori berupa pita dengan sel-sel simbol, tak terbatas ke
+          kanan.</div>
+        <div class="card"><b>👆 Kepala baca/tulis</b><br>Membaca simbol, menulis simbol baru, lalu bergeser kiri (L)
+          atau kanan (R).</div>
+        <div class="card"><b>🎛️ Kendali state</b><br>Transisi: (state, simbol) → (state baru, tulis, arah). Berhenti di
+          state <i>accept</i> bila input diterima.</div>
+      </div>
+      <div class="card">
+        <b>Simulasi TM untuk {aⁿbⁿ}</b>
+        <p style="margin:6px 0;color:var(--muted);font-size:14.5px">Strateginya: tandai satu <code>a</code> menjadi X,
+          lalu cari <code>b</code> pertama dan tandai Y. Ulangi. Jika semua tertandai, terima.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <input type="text" id="tin" value="aabb" maxlength="12" aria-label="Input">
+          <button class="btn pri" id="tload">Muat</button><button class="btn" id="tstep">Langkah</button><button
+            class="btn" id="trun">Jalankan</button>
+          <span class="status" id="tst"></span>
+        </div>
+        <div class="tape" id="tape"></div>
+        <div class="note" id="tnote"></div>
+      </div>
+      <details>
+        <summary>Hubungan grammar dan mesin</summary>Grammar Tipe-0 dapat disimulasikan oleh TM (mesin mencoba derivasi
+        dan membandingkan hasilnya dengan input), dan sebaliknya TM dapat dikodekan menjadi grammar Tipe-0. Keduanya
+        setara.
+      </details>
+      <details>
+        <summary>Recognizer vs decider</summary>Untuk string yang <b>tidak</b> dalam bahasa RE, TM bisa berhenti menolak
+        atau <b>berputar selamanya</b>. Bahasa yang selalu bisa diputuskan disebut <i>recursive</i>. Contoh klasik yang
+        RE tetapi tidak recursive: Halting Problem.
+      </details>
+      <details>
+        <summary>Varian TM</summary>TM multi-pita dan TM nondeterministik tidak menambah kekuatan, sehingga seluruhnya
+        mengenali kelas bahasa yang sama (RE).
+      </details>
+    </section>
+
+    <section id="ringkasan" class="reveal">
+      <h2><span>Ringkasan</span></h2>
+      <div class="card sum">
+        <ul>
+          <li><b>Definisi:</b> aturan α → β dengan α memuat minimal satu variabel; β bebas, boleh ε.</li>
+          <li><b>Posisi:</b> Tipe-0, kelas paling luas dalam hierarki Chomsky, menghasilkan bahasa RE.</li>
+          <li><b>Beda:</b> Tipe 1–3 punya batasan panjang, konteks, atau bentuk sisi kiri/kanan.</li>
+          <li><b>Derivasi:</b> ganti substring yang cocok dengan sisi kiri hingga hanya terminal.</li>
+          <li><b>Mesin:</b> Turing Machine, dengan pita tak terbatas dan kepala baca/tulis.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="kuis" class="reveal">
+      <h2><span>Kuis Pemahaman</span></h2>
+      <p class="lead">Jawab 5 soal. Penjelasan muncul setelah memilih.</p>
+      <div class="card">
+        <div id="quiz"></div>
+        <div id="qres" style="font-weight:800;font-size:18px;margin-top:10px"></div><button class="btn" id="qreset"
+          style="margin-top:10px">Ulangi kuis</button>
+      </div>
+    </section>
+  </main>
+  <footer>Dibuat untuk belajar Teori Bahasa dan Automata</footer>
+
+  <script>
+    const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+    // reveal, progress, nav highlight
+    const io = new IntersectionObserver(e => e.forEach(x => x.isIntersecting && x.target.classList.add('in')), { threshold: .08 });
+    $$('.reveal').forEach(e => io.observe(e));
+    addEventListener('scroll', () => {
+      const h = document.documentElement; $('#bar').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+      let cur = ''; $$('main section').forEach(s => { if (s.getBoundingClientRect().top < 140) cur = s.id });
+      $$('#nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + cur));
+    }, { passive: true });
+    // tabs
+    $$('.tab').forEach(t => t.onclick = () => { $$('.tab').forEach(x => x.classList.remove('on')); $$('.pane').forEach(x => x.classList.remove('on')); t.classList.add('on'); $('#' + t.dataset.p).classList.add('on') });
+    // derivation: [string, start, len, rule note]
+    const D = [
+      ['S', 0, 1, 'Mulai dari simbol awal S.'],
+      ['aSBC', 0, 1, 'Aturan 1: S → aSBC.'],
+      ['aaBCBC', 1, 4, 'Aturan 2: S → aBC (di dalam).'],
+      ['aaBBCC', 3, 2, 'Aturan 3: CB → BC menukar urutan.'],
+      ['aabBCC', 1, 2, 'Aturan 4: aB → ab.'],
+      ['aabbCC', 2, 2, 'Aturan 5: bB → bb.'],
+      ['aabbcC', 3, 2, 'Aturan 6: bC → bc.'],
+      ['aabbcc', 4, 2, 'Aturan 7: cC → cc. Selesai: aabbcc = a²b²c² ✓']
+    ];
+    let di = 0;
+    function drawD() {
+      $('#deriv').innerHTML = D.slice(0, di + 1).map((r, i) => {
+        const s = r[0]; return '<div>' + (i ? '⇒ ' : '') + (i === di ? s.slice(0, r[1]) + '<mark>' + s.slice(r[1], r[1] + r[2]) + '</mark>' + s.slice(r[1] + r[2]) : s) + '</div>';
+      }).join('');
+      $('#dnote').textContent = D[di][3];
+      $('#dprev').disabled = di === 0; $('#dnext').disabled = di === D.length - 1;
+    }
+    $('#dnext').onclick = () => { di++; drawD() }; $('#dprev').onclick = () => { di--; drawD() }; $('#dreset').onclick = () => { di = 0; drawD() };
+    drawD();
+    // Turing machine for a^n b^n
+    const T = {
+      'q0,a': ['q1', 'X', 'R'], 'q0,Y': ['q3', 'Y', 'R'], 'q0,_': ['acc', '_', 'R'],
+      'q1,a': ['q1', 'a', 'R'], 'q1,Y': ['q1', 'Y', 'R'], 'q1,b': ['q2', 'Y', 'L'],
+      'q2,a': ['q2', 'a', 'L'], 'q2,Y': ['q2', 'Y', 'L'], 'q2,X': ['q0', 'X', 'R'],
+      'q3,Y': ['q3', 'Y', 'R'], 'q3,_': ['acc', '_', 'R']
+    };
+    let tp = [], th = 0, ts = 'q0', tdone = true, timer = null;
+    function drawT(msg) {
+      $('#tape').innerHTML = tp.map((c, i) => '<div class="cell' + (i === th ? ' h' : '') + '">' + (c === '_' ? '␣' : c) + '</div>').join('');
+      const st = $('#tst');
+      if (ts === 'acc') { st.textContent = '✅ DITERIMA'; st.style.color = 'var(--ok)' }
+      else if (ts === 'rej') { st.textContent = '❌ DITOLAK'; st.style.color = 'var(--bad)' }
+      else { st.textContent = 'state: ' + ts; st.style.color = 'var(--p1)' }
+      $('#tnote').textContent = msg || '';
+    }
+    function tload() {
+      clearInterval(timer);
+      const w = $('#tin').value.replace(/[^ab]/g, '');
+      tp = [...w, '_', '_']; th = 0; ts = 'q0'; tdone = false; drawT('Pita dimuat. Kepala di sel pertama, state q0. Hanya huruf a dan b yang dipakai.');
+    }
+    function tstep() {
+      if (tdone) return false;
+      const sym = tp[th], r = T[ts + ',' + sym];
+      if (!r) { ts = 'rej'; tdone = true; drawT('Tidak ada transisi untuk (' + '' + sym + ') pada state ini, sehingga mesin menolak.'); return false }
+      const msg = '(' + ts + ', ' + sym + ') → state ' + r[0] + ', tulis ' + r[1] + ', geser ' + r[2];
+      tp[th] = r[1]; th += r[2] === 'R' ? 1 : -1; ts = r[0];
+      if (th >= tp.length - 1) tp.push('_');
+      if (ts === 'acc') tdone = true;
+      drawT(msg); return !tdone;
+    }
+    $('#tload').onclick = tload; $('#tstep').onclick = tstep;
+    $('#trun').onclick = () => { if (tdone) tload(); clearInterval(timer); timer = setInterval(() => { if (!tstep()) clearInterval(timer) }, 350) };
+    tload();
+    // quiz
+    const Q = [
+      { q: 'Syarat utama sisi kiri (α) pada aturan Unrestricted Grammar?', o: ['Tepat satu variabel', 'Memuat minimal satu variabel', 'Hanya terminal', 'Panjang ≤ sisi kanan'], a: 1, e: 'α boleh banyak simbol, asal ada minimal satu variabel.' },
+      { q: 'Kelas bahasa yang dihasilkan grammar Tipe-0 adalah…', o: ['Regular', 'Context-Free', 'Context-Sensitive', 'Recursively Enumerable'], a: 3, e: 'Tipe-0 menghasilkan bahasa RE.' },
+      { q: 'Apa pembeda utama Tipe-0 dari Tipe-1?', o: ['Tipe-0 boleh menyusutkan string (mis. α → ε)', 'Tipe-0 hanya punya 1 variabel', 'Tipe-0 tidak punya simbol awal', 'Tipe-0 tidak memakai terminal'], a: 0, e: 'Tipe-1 tidak boleh menyusut (|α| ≤ |β|); Tipe-0 boleh.' },
+      { q: 'Mesin automata yang mengenali bahasa Tipe-0?', o: ['Finite Automaton', 'Pushdown Automaton', 'Linear Bounded Automaton', 'Turing Machine'], a: 3, e: 'Turing Machine dengan pita tak terbatas.' },
+      { q: 'Pada string yang bukan anggota bahasa RE, TM dapat…', o: ['Selalu menolak cepat', 'Menolak atau berputar selamanya', 'Selalu menerima', 'Selalu berhenti'], a: 1, e: 'TM hanya dijamin berhenti untuk string yang diterima (semi-decidable).' }
+    ];
+    let score = 0, ans = 0;
+    function drawQ() {
+      score = 0; ans = 0; $('#qres').textContent = '';
+      $('#quiz').innerHTML = Q.map((x, i) => '<div style="margin-bottom:18px"><b>' + (i + 1) + '. ' + x.q + '</b>' + x.o.map((o, j) => '<button class="opt" data-i="' + i + '" data-j="' + j + '">' + o + '</button>').join('') + '<div class="note" id="ex' + i + '"></div></div>').join('');
+      $$('.opt').forEach(b => b.onclick = () => {
+        const i = +b.dataset.i, j = +b.dataset.j, q = Q[i], g = $$('.opt[data-i="' + i + '"]');
+        g.forEach(x => x.disabled = true);
+        g[q.a].classList.add('ok');
+        if (j === q.a) score++; else b.classList.add('bad');
+        $('#ex' + i).textContent = (j === q.a ? '✅ Benar. ' : '❌ Kurang tepat. ') + q.e;
+        if (++ans === Q.length) $('#qres').textContent = 'Skor kamu: ' + score + ' / ' + Q.length + (score === Q.length ? ' 🎉 Sempurna!' : score >= 3 ? ' 👍 Bagus!' : ' 📚 Coba baca lagi materinya.');
+      });
+    }
+    $('#qreset').onclick = drawQ; drawQ();
+  </script>
+</body>
+
+</html>
